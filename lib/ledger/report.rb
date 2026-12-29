@@ -3,8 +3,10 @@
 module Ledger
   # Balances per account, sorted by name.
   class Report
-    def initialize(entries, account = nil)
-      @entries = account ? entries.select { |entry| entry.account == account } : entries
+    def initialize(entries, account = nil, dates: nil)
+      @entries = entries.select do |entry|
+        (!account || entry.account == account) && (!dates || dates.cover?(entry.date))
+      end
     end
 
     def balances
